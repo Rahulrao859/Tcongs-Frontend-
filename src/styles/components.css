@@ -1,0 +1,295 @@
+/* ============================================================
+   TCONGS INFOTECH — COMPONENT STYLES
+   All reusable component-level styles
+   ============================================================ */
+
+/* ── TYPOGRAPHY UTILITIES ──────────────────────────────────── */
+.tc-display {
+  font-family: var(--font-display);
+}
+
+.tc-mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+}
+
+/* ── COLOR UTILITIES ───────────────────────────────────────── */
+.tc-coral { color: var(--coral); }
+.tc-cyan  { color: var(--cyan); }
+.tc-mist  { color: var(--mist); }
+.tc-amber { color: var(--amber); }
+
+/* ── SURFACE UTILITIES ─────────────────────────────────────── */
+.tc-paper    { background: var(--paper); color: var(--ink); }
+.tc-surface  { background: var(--surface); }
+.tc-surface2 { background: var(--surface-2); }
+
+/* ── BORDER UTILITIES ──────────────────────────────────────── */
+.tc-border       { border-color: var(--border-dark); }
+.tc-border-paper { border-color: var(--border-paper); }
+
+/* ── BUTTONS ───────────────────────────────────────────────── */
+.tc-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--coral);
+  color: var(--base);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.25s var(--ease-spring),
+    box-shadow 0.25s var(--ease-out),
+    background 0.18s ease;
+  box-shadow: 0 0 0 rgba(255, 59, 92, 0);
+}
+
+.tc-btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.tc-btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 10px 30px -8px rgba(255, 59, 92, 0.55),
+    0 0 60px -20px rgba(255, 59, 92, 0.3);
+}
+
+.tc-btn-primary:hover::before {
+  opacity: 1;
+}
+
+.tc-btn-primary:active {
+  transform: translateY(-1px);
+}
+
+.tc-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(245, 243, 238, 0.22);
+  color: var(--cloud);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 14px 24px;
+  border-radius: 999px;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.tc-btn-ghost:hover {
+  border-color: var(--cyan);
+  background: rgba(0, 230, 195, 0.06);
+  box-shadow: 0 0 30px -10px rgba(0, 230, 195, 0.15);
+}
+
+/* ── CARDS ─────────────────────────────────────────────────── */
+.tc-card {
+  background: var(--surface);
+  border: 1px solid var(--border-dark-2);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.3s ease,
+    transform 0.35s var(--ease-spring),
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.tc-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,59,92,0.4), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tc-card:hover {
+  border-color: rgba(255, 59, 92, 0.4);
+  transform: translateY(-6px);
+  background: #181B21;
+  box-shadow:
+    0 20px 40px -15px rgba(0, 0, 0, 0.4),
+    0 0 60px -30px rgba(255, 59, 92, 0.15);
+}
+
+.tc-card:hover::before {
+  opacity: 1;
+}
+
+/* ── NAVIGATION ────────────────────────────────────────────── */
+.tc-nav-link {
+  position: relative;
+  color: #C9CCD3;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  padding: 4px 0;
+}
+
+.tc-nav-link:hover,
+.tc-nav-link.active {
+  color: var(--cloud);
+}
+
+.tc-nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: var(--coral);
+  border-radius: 1px;
+}
+
+/* ── GRID BACKGROUND ──────────────────────────────────────── */
+.tc-grid-bg {
+  background-image:
+    linear-gradient(rgba(245, 243, 238, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 243, 238, 0.04) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+/* ── GLOW EFFECTS ──────────────────────────────────────────── */
+.tc-glow {
+  background: radial-gradient(closest-side, rgba(255, 59, 92, 0.28), rgba(255, 59, 92, 0) 70%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.tc-glow-cyan {
+  background: radial-gradient(closest-side, rgba(0, 230, 195, 0.20), rgba(0, 230, 195, 0) 70%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+/* ── TERMINAL ──────────────────────────────────────────────── */
+.tc-terminal {
+  background: #101114;
+  border: 1px solid rgba(245, 243, 238, 0.12);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(245, 243, 238, 0.06);
+}
+
+.tc-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 1.1em;
+  background: var(--cyan);
+  vertical-align: text-bottom;
+  margin-left: 1px;
+  border-radius: 1px;
+  animation: tc-blink 1s step-end infinite;
+}
+
+/* ── INPUT FIELDS ──────────────────────────────────────────── */
+.tc-input {
+  background: var(--surface);
+  border: 1px solid rgba(245, 243, 238, 0.14);
+  color: var(--cloud);
+  font-size: 14px;
+  border-radius: 12px;
+  padding: 14px 16px;
+  width: 100%;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.tc-input::placeholder {
+  color: #6B707B;
+}
+
+.tc-input:focus {
+  outline: none;
+  border-color: var(--coral);
+  background: #181B21;
+  box-shadow: 0 0 0 4px rgba(255, 59, 92, 0.08);
+}
+
+/* ── FAQ ITEMS ─────────────────────────────────────────────── */
+.tc-faq-item {
+  border: 1px solid rgba(245, 243, 238, 0.12);
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 20px 24px;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.tc-faq-item:hover {
+  background: #181B21;
+}
+
+.tc-faq-item.open {
+  border-color: var(--coral);
+  background: #181B21;
+  box-shadow: 0 8px 30px -10px rgba(255, 59, 92, 0.12);
+}
+
+.tc-faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height 0.4s var(--ease-out),
+    opacity 0.3s ease,
+    padding 0.3s ease;
+}
+
+.tc-faq-answer.open {
+  max-height: 250px;
+  opacity: 1;
+}
+
+/* ── MARQUEE ───────────────────────────────────────────────── */
+.tc-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tc-scroll 30s linear infinite;
+}
+
+/* ── TIMELINE ──────────────────────────────────────────────── */
+.tc-timeline-line {
+  background: linear-gradient(180deg, rgba(255, 59, 92, 0.6), rgba(0, 230, 195, 0.5));
+}
+
+/* ── PULSE DOTS ────────────────────────────────────────────── */
+.tc-pulse-dot {
+  animation: tc-pulse 2.4s ease-in-out infinite;
+}
+
+.tc-pulse-dot:nth-child(2n) {
+  animation-delay: 0.5s;
+}
+
+.tc-pulse-dot:nth-child(3n) {
+  animation-delay: 1s;
+}

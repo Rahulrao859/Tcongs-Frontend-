@@ -1,0 +1,148 @@
+/* ============================================================
+   TCONGS INFOTECH — ANIMATIONS
+   All keyframe animations and scroll-reveal styles
+   ============================================================ */
+
+/* ── SCROLL REVEAL ─────────────────────────────────────────── */
+.tc-fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s var(--ease-out),
+    transform 0.8s var(--ease-out);
+}
+
+.tc-fade-up.tc-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tc-fade-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out);
+}
+
+.tc-fade-left.tc-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.tc-fade-scale {
+  opacity: 0;
+  transform: scale(0.95);
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out);
+}
+
+.tc-fade-scale.tc-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ── KEYFRAMES ─────────────────────────────────────────────── */
+@keyframes tc-blink {
+  50% { opacity: 0; }
+}
+
+@keyframes tc-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes tc-pulse {
+  0%, 100% { opacity: 0.35; r: 2.2; }
+  50%      { opacity: 1;    r: 3.4; }
+}
+
+@keyframes tc-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+@keyframes tc-rotate-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes tc-gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes tc-shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes tc-glow-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50%      { opacity: 0.6; transform: scale(1.05); }
+}
+
+/* ── FLOAT ANIMATION ───────────────────────────────────────── */
+.tc-float {
+  animation: tc-float 5s ease-in-out infinite;
+}
+
+.tc-float-delay-1 {
+  animation-delay: 0.8s;
+}
+
+.tc-float-delay-2 {
+  animation-delay: 1.6s;
+}
+
+/* ── GRADIENT ANIMATED TEXT ────────────────────────────────── */
+.tc-gradient-text {
+  background: linear-gradient(135deg, var(--coral), var(--amber), var(--coral));
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: tc-gradient-shift 4s ease infinite;
+}
+
+/* ── GLOW PULSE ────────────────────────────────────────────── */
+.tc-glow-animate {
+  animation: tc-glow-pulse 4s ease-in-out infinite;
+}
+
+/* ── REDUCED MOTION ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .tc-fade-up,
+  .tc-fade-left,
+  .tc-fade-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .tc-marquee-track {
+    animation: none !important;
+  }
+
+  .tc-cursor {
+    animation: none !important;
+  }
+
+  .tc-pulse-dot {
+    animation: none !important;
+  }
+
+  .tc-float {
+    animation: none !important;
+  }
+
+  .tc-gradient-text {
+    animation: none !important;
+  }
+
+  .tc-glow-animate {
+    animation: none !important;
+  }
+}
